@@ -300,9 +300,10 @@ mod tests {
 
     fn bundle() -> ItemStack {
         let mut stack = ItemStack::new(1, &Item::BUNDLE);
-        stack.set_data_component(BundleContentsImpl {
-            items: vec![ItemStack::new(2, &Item::DIRT)],
-        });
+        stack.set_data_component(BundleContentsImpl::new(vec![ItemStack::new(
+            2,
+            &Item::DIRT,
+        )]));
         stack
     }
 
