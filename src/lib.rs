@@ -57,7 +57,7 @@ impl Plugin for MultiVersionPlugin {
             .collect();
         context.register_java_versions(&versions);
 
-        // Register packet event handlers with High priority to translate before/after game logic
+        // Highest for incoming, Lowest for outgoing
         context.register_event_handler::<PacketReceivedEvent, _>(
             PacketReceivedHandler,
             EventPriority::Highest,
